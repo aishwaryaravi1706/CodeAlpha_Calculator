@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator AI – Futuristic Smart Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+/* ============================================================
+   Calculator AI – Futuristic Smart Calculator
+   Embedded CSS – Full Design System
+   ============================================================ */
+
+/* ── CSS Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ============================================================
+   THEME VARIABLES
+   ============================================================ */
+
+/* Neon Cyberpunk (default) */
+.theme-cyberpunk {
+  --bg-base:        #0a0a12;
+  --bg-surface:     rgba(15, 15, 30, 0.85);
+  --bg-panel:       rgba(20, 10, 40, 0.7);
+  --bg-btn:         rgba(30, 15, 60, 0.8);
+  --bg-btn-hover:   rgba(60, 20, 100, 0.9);
+  --bg-btn-op:      rgba(80, 10, 80, 0.75);
+  --bg-btn-eq:      linear-gradient(135deg, #ff00aa, #aa00ff);
+  --bg-btn-fn:      rgba(40, 0, 60, 0.8);
+  --accent-primary: #ff00ff;
+  --accent-second:  #aa00ff;
+  --accent-third:   #00ffee;
+  --text-main:      #ffffff;
+  --text-muted:     #a0a0c0;
+  --text-dim:       #5a5a80;
+  --glow-primary:   0 0 20px rgba(255, 0, 255, 0.6);
+  --glow-second:    0 0 15px rgba(0, 255, 238, 0.4);
+  --glow-btn:       0 0 12px rgba(255, 0, 255, 0.4);
+  --particle-color: #ff00ff;
+  --border-color:   rgba(255, 0, 255, 0.2);
+  --border-active:  rgba(255, 0, 255, 0.7);
+  --num-glow:       rgba(200, 150, 255, 0.08);
+}
+
+/* Space Blue */
+.theme-space {
+  --bg-base:        #020818;
+  --bg-surface:     rgba(5, 15, 40, 0.9);
+  --bg-panel:       rgba(5, 20, 50, 0.75);
+  --bg-btn:         rgba(10, 25, 60, 0.8);
+  --bg-btn-hover:   rgba(15, 50, 100, 0.9);
+  --bg-btn-op:      rgba(0, 60, 120, 0.75);
+  --bg-btn-eq:      linear-gradient(135deg, #0099ff, #0044ff);
+  --bg-btn-fn:      rgba(0, 30, 80, 0.8);
+  --accent-primary: #00bfff;
+  --accent-second:  #0066ff;
+  --accent-third:   #00ffcc;
+  --text-main:      #e8f4ff;
+  --text-muted:     #7090b0;
+  --text-dim:       #3a5070;
+  --glow-primary:   0 0 20px rgba(0, 191, 255, 0.6);
+  --glow-second:    0 0 15px rgba(0, 255, 204, 0.4);
+  --glow-btn:       0 0 12px rgba(0, 191, 255, 0.4);
+  --particle-color: #00bfff;
+  --border-color:   rgba(0, 191, 255, 0.2);
+  --border-active:  rgba(0, 191, 255, 0.7);
+  --num-glow:       rgba(0, 100, 200, 0.08);
+}
+
+/* Matrix Green */
+.theme-matrix {
+  --bg-base:        #000d00;
+  --bg-surface:     rgba(0, 15, 5, 0.9);
+  --bg-panel:       rgba(0, 20, 5, 0.75);
+  --bg-btn:         rgba(0, 30, 10, 0.8);
+  --bg-btn-hover:   rgba(0, 60, 20, 0.9);
+  --bg-btn-op:      rgba(0, 80, 20, 0.75);
+  --bg-btn-eq:      linear-gradient(135deg, #00ff41, #00aa20);
+  --bg-btn-fn:      rgba(0, 40, 10, 0.8);
+  --accent-primary: #00ff41;
+  --accent-second:  #00cc30;
+  --accent-third:   #88ffaa;
+  --text-main:      #ccffcc;
+  --text-muted:     #407040;
+  --text-dim:       #204020;
+  --glow-primary:   0 0 20px rgba(0, 255, 65, 0.6);
+  --glow-second:    0 0 15px rgba(136, 255, 170, 0.4);
+  --glow-btn:       0 0 12px rgba(0, 255, 65, 0.4);
+  --particle-color: #00ff41;
+  --border-color:   rgba(0, 255, 65, 0.2);
+  --border-active:  rgba(0, 255, 65, 0.7);
+  --num-glow:       rgba(0, 100, 20, 0.1);
+}
+
+/* ============================================================
+   BASE & LAYOUT
+   ============================================================ */
+
+html, body {
+  width: 100%; height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-base);
+  color: var(--text-main);
+  overflow-x: hidden;
+  transition: background 0.5s ease, color 0.3s ease;
+}
+
+#particleCanvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-container {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 32px;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 8px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Orbitron', monospace;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+  text-shadow: var(--glow-primary);
+}
+.logo-icon {
+  font-size: 1.5rem;
+  color: var(--accent-primary);
+  filter: drop-shadow(0 0 8px var(--accent-primary));
+}
+.logo-ai {
+  color: var(--accent-primary);
+  text-shadow: var(--glow-primary);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-btn {
+  background: var(--bg-btn);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-main);
+  padding: 6px 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.icon-btn:hover {
+  border-color: var(--border-active);
+  box-shadow: var(--glow-btn);
+}
+
+.theme-switcher {
+  display: flex;
+  gap: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 40px;
+  padding: 5px 10px;
+  backdrop-filter: blur(10px);
+}
+
+.theme-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  transition: transform 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.theme-btn:hover { transform: scale(1.2); }
+.theme-btn.active .theme-dot {
+  box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+  transform: scale(1.3);
+}
+.theme-dot {
+  display: block;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  transition: all 0.3s;
+}
+
+/* ============================================================
+   MAIN GRID
+   ============================================================ */
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr 220px;
+  gap: 20px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ============================================================
+   SIDE PANELS (glassmorphism)
+   ============================================================ */
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel-section {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 14px;
+  backdrop-filter: blur(16px);
+  transition: border-color 0.3s;
+}
+.panel-section:hover { border-color: var(--border-active); }
+
+.panel-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.panel-icon { font-size: 0.9rem; }
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stat-card {
+  background: var(--bg-btn);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  transition: all 0.2s;
+}
+.stat-card:hover {
+  border-color: var(--border-active);
+  box-shadow: var(--glow-btn);
+}
+.stat-value {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-third);
+  text-shadow: var(--glow-second);
+}
+.stat-label {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Memory */
+.memory-display {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1rem;
+  color: var(--accent-third);
+  text-align: center;
+  padding: 8px;
+  background: var(--bg-btn);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 8px;
+}
+
+.memory-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.mem-btn {
+  background: var(--bg-btn);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-family: 'Orbitron', monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 8px 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.mem-btn:hover {
+  background: var(--bg-btn-hover);
+  border-color: var(--border-active);
+  box-shadow: var(--glow-btn);
+  color: var(--accent-primary);
+}
+.mem-btn:active { transform: scale(0.95); }
+
+/* Achievements */
+.achievement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.achievement-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-btn);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  transition: all 0.3s;
+}
+.achievement-item.unlocked {
+  border-color: var(--accent-primary);
+  color: var(--text-main);
+  box-shadow: 0 0 8px rgba(255,200,0,0.2);
+}
+.achievement-item .ach-icon { font-size: 1rem; }
+.achievement-item .ach-label { font-size: 0.62rem; line-height: 1.3; }
+.achievement-item.locked { opacity: 0.4; filter: grayscale(0.8); }
+
+/* History */
+.history-section {
+  max-height: 500px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.panel-title .clear-history-btn {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 0.7rem;
+  transition: color 0.2s;
+}
+.panel-title .clear-history-btn:hover { color: var(--accent-primary); }
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  max-height: 440px;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-primary) transparent;
+}
+.history-list::-webkit-scrollbar { width: 3px; }
+.history-list::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 3px; }
+
+.history-empty {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  padding: 20px 0;
+}
+
+.history-item {
+  background: var(--bg-btn);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  animation: slideIn 0.25s ease;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.history-item:hover {
+  border-color: var(--border-active);
+  color: var(--text-main);
+  box-shadow: var(--glow-btn);
+}
+.history-item .hist-expr { flex: 1; }
+.history-item .hist-result { color: var(--accent-third); font-weight: 600; }
+.history-item .hist-del {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 0.65rem;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: color 0.2s;
+}
+.history-item .hist-del:hover { color: #ff4444; }
+
+/* ============================================================
+   CALCULATOR CORE
+   ============================================================ */
+
+.calculator-core {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Display ── */
+.calc-display {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-active);
+  border-radius: 20px;
+  padding: 20px 22px 16px;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--glow-primary), inset 0 0 30px rgba(0,0,0,0.5);
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Scan-line effect */
+.calc-display::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent 0px, transparent 3px,
+    rgba(255,255,255,0.01) 3px, rgba(255,255,255,0.01) 4px
+  );
+  pointer-events: none;
+}
+
+.display-expression {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  word-break: break-all;
+  min-height: 22px;
+  line-height: 1.3;
+  transition: all 0.15s;
+}
+
+.display-result {
+  font-family: 'Orbitron', monospace;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-shadow: var(--glow-primary);
+  line-height: 1.1;
+  word-break: break-all;
+  transition: all 0.15s;
+  min-height: 48px;
+}
+
+.display-preview {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--accent-third);
+  min-height: 18px;
+  transition: all 0.2s;
+}
+
+.display-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.display-mode {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--accent-primary);
+  background: var(--bg-btn);
+  border: 1px solid var(--border-color);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.small-toggle {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 0.6rem;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  transition: color 0.2s;
+}
+.small-toggle:hover { color: var(--accent-primary); }
+
+/* ── Scientific Toggle ── */
+.sci-toggle-row { display: flex; }
+.sci-toggle-btn {
+  flex: 1;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--accent-primary);
+  font-family: 'Orbitron', monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  padding: 9px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.25s;
+  backdrop-filter: blur(10px);
+}
+.sci-toggle-btn:hover {
+  border-color: var(--border-active);
+  box-shadow: var(--glow-btn);
+}
+.toggle-arrow { transition: transform 0.3s; font-size: 0.7rem; }
+.toggle-arrow.open { transform: rotate(180deg); }
+
+/* ── Scientific Panel ── */
+.scientific-panel {
+  display: none;
+  overflow: hidden;
+  animation: expandDown 0.25s ease;
+}
+.scientific-panel.open { display: block; }
+@keyframes expandDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.sci-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+
+.sci-btn {
+  background: var(--bg-btn-fn);
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  color: var(--accent-third);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 9px 4px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.18s;
+  user-select: none;
+}
+.sci-btn:hover {
+  background: var(--bg-btn-hover);
+  border-color: var(--border-active);
+  color: var(--accent-primary);
+  box-shadow: var(--glow-btn);
+  transform: translateY(-1px);
+}
+.sci-btn:active { transform: scale(0.93); }
+.graph-trigger { color: var(--accent-primary); }
+
+/* ── Main Keypad ── */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  font-family: 'Orbitron', monospace;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 18px 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.18s;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+/* Ripple layer */
+.key::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--rx, 50%) var(--ry, 50%), rgba(255,255,255,0.15) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.key.ripple::after { opacity: 1; }
+
+.key-num {
+  background: var(--bg-btn);
+  color: var(--text-main);
+  box-shadow: inset 0 0 20px var(--num-glow);
+}
+.key-num:hover {
+  background: var(--bg-btn-hover);
+  border-color: var(--border-active);
+  box-shadow: var(--glow-btn);
+  transform: translateY(-2px);
+}
+
+.key-op {
+  background: var(--bg-btn-op);
+  color: var(--accent-primary);
+  border-color: rgba(255,255,255,0.1);
+  font-size: 1.3rem;
+}
+.key-op:hover {
+  box-shadow: var(--glow-primary);
+  border-color: var(--border-active);
+  transform: translateY(-2px);
+}
+
+.key-fn {
+  background: var(--bg-btn-fn);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.key-fn:hover {
+  background: var(--bg-btn-hover);
+  color: var(--text-main);
+  border-color: var(--border-active);
+  transform: translateY(-2px);
+}
+
+.key-eq {
+  background: var(--bg-btn-eq);
+  border: none;
+  color: #fff;
+  font-size: 1.4rem;
+  box-shadow: var(--glow-primary);
+}
+.key-eq:hover {
+  filter: brightness(1.2);
+  box-shadow: var(--glow-primary), 0 0 30px rgba(255,255,255,0.1);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.key-zero { grid-column: span 2; }
+.key:active { transform: scale(0.94); }
+
+/* Extra row */
+.extra-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.key-del {
+  background: rgba(255, 50, 50, 0.12);
+  border: 1px solid rgba(255, 50, 50, 0.3);
+  color: #ff6666;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.18s;
+  user-select: none;
+  backdrop-filter: blur(8px);
+}
+.key-del:hover {
+  background: rgba(255, 50, 50, 0.25);
+  border-color: rgba(255, 50, 50, 0.6);
+  box-shadow: 0 0 12px rgba(255, 50, 50, 0.3);
+  transform: translateY(-1px);
+}
+
+.key-c {
+  background: rgba(255, 160, 0, 0.12);
+  border: 1px solid rgba(255, 160, 0, 0.3);
+  color: #ffaa44;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.18s;
+  user-select: none;
+  backdrop-filter: blur(8px);
+}
+.key-c:hover {
+  background: rgba(255, 160, 0, 0.25);
+  border-color: rgba(255, 160, 0, 0.6);
+  box-shadow: 0 0 12px rgba(255, 160, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+/* ── Mini Graph ── */
+.graph-container {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 12px;
+  backdrop-filter: blur(16px);
+}
+.graph-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--accent-third);
+  margin-bottom: 10px;
+}
+.close-graph {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: color 0.2s;
+}
+.close-graph:hover { color: #ff4444; }
+#graphCanvas {
+  width: 100%;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.4);
+}
+
+/* ============================================================
+   ACHIEVEMENT POPUP
+   ============================================================ */
+
+.achievement-popup {
+  position: fixed;
+  top: 80px; right: 24px;
+  z-index: 1000;
+  background: var(--bg-surface);
+  border: 1px solid var(--accent-primary);
+  border-radius: 16px;
+  padding: 16px 20px;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--glow-primary), 0 10px 40px rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: achievePop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-width: 280px;
+}
+.achievement-popup.hidden { display: none; }
+
+@keyframes achievePop {
+  from { opacity: 0; transform: translateX(60px) scale(0.8); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes achieveFade {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to   { opacity: 0; transform: translateX(60px) scale(0.8); }
+}
+.achievement-popup.fade-out {
+  animation: achieveFade 0.35s ease forwards;
+}
+
+.achievement-icon { font-size: 2rem; }
+.achievement-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+}
+.achievement-name {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-top: 2px;
+}
+
+/* ============================================================
+   EASTER EGG OVERLAY
+   ============================================================ */
+
+.easter-egg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease;
+}
+.easter-egg-overlay.hidden { display: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+
+.easter-egg-content {
+  text-align: center;
+  animation: eggPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes eggPop {
+  from { opacity: 0; transform: scale(0.3) rotate(-20deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.easter-egg-icon {
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 20px;
+  animation: eggFloat 2s ease-in-out infinite;
+}
+@keyframes eggFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.easter-egg-msg {
+  font-family: 'Orbitron', monospace;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--accent-primary);
+  text-shadow: var(--glow-primary);
+  letter-spacing: 0.08em;
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+
+.hidden { display: none !important; }
+
+@keyframes resultPulse {
+  0%   { text-shadow: var(--glow-primary); }
+  50%  { text-shadow: var(--glow-primary), 0 0 40px var(--accent-primary); }
+  100% { text-shadow: var(--glow-primary); }
+}
+.result-pulse { animation: resultPulse 0.4s ease; }
+
+@keyframes keyPress {
+  0%   { box-shadow: var(--glow-btn); }
+  50%  { box-shadow: var(--glow-primary), 0 0 30px var(--accent-primary); }
+  100% { box-shadow: var(--glow-btn); }
+}
+.key-pressed { animation: keyPress 0.25s ease; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+  .left-panel { order: 3; }
+  .calculator-core { order: 1; }
+  .right-panel { order: 2; }
+  .sci-grid { grid-template-columns: repeat(4, 1fr); }
+  .app-header { flex-wrap: wrap; gap: 8px; }
+}
+
+@media (max-width: 480px) {
+  .app-container { padding: 0 10px 24px; }
+  .display-result { font-size: 2.2rem; }
+  .key { padding: 15px 6px; font-size: 1rem; }
+  .sci-grid { grid-template-columns: repeat(4, 1fr); }
+  .stats-grid { grid-template-columns: repeat(4, 1fr); }
+  .memory-btns { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ── Scrollbar global ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 4px; opacity: 0.5; }
+  </style>
+</head>
+<body class="theme-cyberpunk">
+
+  <!-- Animated Background -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Achievement Popup -->
+  <div id="achievementPopup" class="achievement-popup hidden">
+    <div class="achievement-inner">
+      <div class="achievement-icon">🏆</div>
+      <div class="achievement-text">
+        <div class="achievement-title">Achievement Unlocked!</div>
+        <div class="achievement-name" id="achievementName">First Calculation</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Easter Egg Overlay -->
+  <div id="easterEggOverlay" class="easter-egg-overlay hidden">
+    <div class="easter-egg-content">
+      <div class="easter-egg-icon" id="easterIcon">👾</div>
+      <div class="easter-egg-msg" id="easterMsg">Hacker Mode Activated</div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">Calculator <span class="logo-ai">AI</span></span>
+      </div>
+      <div class="header-controls">
+        <button class="icon-btn" id="soundToggle" title="Toggle Sound">🔊</button>
+        <div class="theme-switcher">
+          <button class="theme-btn active" data-theme="theme-cyberpunk" title="Neon Cyberpunk">
+            <span class="theme-dot" style="background:#ff00ff"></span>
+          </button>
+          <button class="theme-btn" data-theme="theme-space" title="Space Blue">
+            <span class="theme-dot" style="background:#00bfff"></span>
+          </button>
+          <button class="theme-btn" data-theme="theme-matrix" title="Matrix Green">
+            <span class="theme-dot" style="background:#00ff41"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Layout Grid -->
+    <div class="main-grid">
+
+      <!-- LEFT: Stats + Memory + Achievements -->
+      <aside class="side-panel left-panel">
+
+        <!-- Stats Dashboard -->
+        <div class="panel-section stats-section">
+          <div class="panel-title">
+            <span class="panel-icon">📊</span> Statistics
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="statTotal">0</div>
+              <div class="stat-label">Total Calcs</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statToday">0</div>
+              <div class="stat-label">Today</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statSci">0</div>
+              <div class="stat-label">Scientific</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statOp">+</div>
+              <div class="stat-label">Top Op</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Memory Panel -->
+        <div class="panel-section memory-section">
+          <div class="panel-title">
+            <span class="panel-icon">💾</span> Memory
+          </div>
+          <div class="memory-display">M: <span id="memDisplay">0</span></div>
+          <div class="memory-btns">
+            <button class="mem-btn" data-action="mc">MC</button>
+            <button class="mem-btn" data-action="mr">MR</button>
+            <button class="mem-btn" data-action="mplus">M+</button>
+            <button class="mem-btn" data-action="mminus">M−</button>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="panel-section achievement-section">
+          <div class="panel-title">
+            <span class="panel-icon">🏆</span> Achievements
+          </div>
+          <div id="achievementList" class="achievement-list"></div>
+        </div>
+
+      </aside>
+
+      <!-- CENTER: Calculator -->
+      <main class="calculator-core">
+
+        <!-- Display -->
+        <div class="calc-display">
+          <div class="display-expression" id="expression">0</div>
+          <div class="display-result" id="result"></div>
+          <div class="display-preview" id="preview"></div>
+          <div class="display-meta">
+            <span class="display-mode" id="angleMode">RAD</span>
+            <button class="small-toggle" id="angleModeBtn" title="Toggle Degrees/Radians">DEG/RAD</button>
+          </div>
+        </div>
+
+        <!-- Scientific Toggle -->
+        <div class="sci-toggle-row">
+          <button class="sci-toggle-btn" id="sciToggle">
+            <span>Scientific Functions</span>
+            <span class="toggle-arrow" id="sciArrow">▼</span>
+          </button>
+        </div>
+
+        <!-- Scientific Panel -->
+        <div class="scientific-panel" id="sciPanel">
+          <div class="sci-grid">
+            <button class="sci-btn" data-fn="sqrt" title="Square Root">√x</button>
+            <button class="sci-btn" data-fn="cbrt" title="Cube Root">∛x</button>
+            <button class="sci-btn" data-fn="sq" title="Square">x²</button>
+            <button class="sci-btn" data-fn="pow" title="Power">xʸ</button>
+            <button class="sci-btn" data-fn="fact" title="Factorial">x!</button>
+            <button class="sci-btn" data-fn="log" title="Logarithm">log</button>
+            <button class="sci-btn" data-fn="ln" title="Natural Log">ln</button>
+            <button class="sci-btn" data-fn="sin" title="Sine">sin</button>
+            <button class="sci-btn" data-fn="cos" title="Cosine">cos</button>
+            <button class="sci-btn" data-fn="tan" title="Tangent">tan</button>
+            <button class="sci-btn" data-fn="pi" title="Pi">π</button>
+            <button class="sci-btn" data-fn="e" title="Euler's Number">e</button>
+            <button class="sci-btn" data-fn="abs" title="Absolute Value">|x|</button>
+            <button class="sci-btn" data-fn="mod" title="Modulus">mod</button>
+            <button class="sci-btn" data-fn="rand" title="Random">RND</button>
+            <button class="sci-btn graph-trigger" data-fn="graph" title="Graph">📈</button>
+          </div>
+        </div>
+
+        <!-- Main Keypad -->
+        <div class="keypad">
+          <button class="key key-fn" data-key="AC">AC</button>
+          <button class="key key-fn" data-key="toggle">±</button>
+          <button class="key key-fn" data-key="%">%</button>
+          <button class="key key-op" data-key="÷">÷</button>
+
+          <button class="key key-num" data-key="7">7</button>
+          <button class="key key-num" data-key="8">8</button>
+          <button class="key key-num" data-key="9">9</button>
+          <button class="key key-op" data-key="×">×</button>
+
+          <button class="key key-num" data-key="4">4</button>
+          <button class="key key-num" data-key="5">5</button>
+          <button class="key key-num" data-key="6">6</button>
+          <button class="key key-op" data-key="−">−</button>
+
+          <button class="key key-num" data-key="1">1</button>
+          <button class="key key-num" data-key="2">2</button>
+          <button class="key key-num" data-key="3">3</button>
+          <button class="key key-op" data-key="+">+</button>
+
+          <button class="key key-num key-zero" data-key="0">0</button>
+          <button class="key key-num" data-key=".">.</button>
+          <button class="key key-eq" data-key="=">=</button>
+        </div>
+
+        <!-- DEL + C row -->
+        <div class="extra-row">
+          <button class="key key-del" data-key="DEL">⌫ DEL</button>
+          <button class="key key-c" data-key="C">C</button>
+        </div>
+
+        <!-- Mini Graph Canvas -->
+        <div class="graph-container hidden" id="graphContainer">
+          <div class="graph-header">
+            <span>Graph: <span id="graphExpr">y = x²</span></span>
+            <button class="close-graph" id="closeGraph">✕</button>
+          </div>
+          <canvas id="graphCanvas" width="340" height="200"></canvas>
+        </div>
+
+      </main>
+
+      <!-- RIGHT: History Panel -->
+      <aside class="side-panel right-panel">
+        <div class="panel-section history-section">
+          <div class="panel-title">
+            <span class="panel-icon">🕒</span> History
+            <button class="clear-history-btn" id="clearHistory" title="Clear history">✕</button>
+          </div>
+          <div id="historyList" class="history-list">
+            <div class="history-empty">No calculations yet.<br/>Start calculating!</div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+/* ============================================================
+   Calculator AI – Futuristic Smart Calculator
+   Embedded JavaScript – Full Application Logic
+   ============================================================ */
+
+'use strict';
+
+/* ── GLOBAL STATE ── */
+const state = {
+  expression:    '',
+  result:        '0',
+  hasResult:     false,
+  memory:        0,
+  angleMode:     'RAD',
+  soundEnabled:  true,
+  sciOpen:       false,
+  history:       [],
+  stats: {
+    total:       0,
+    today:       0,
+    todayDate:   '',
+    scientific:  0,
+    opCounts:    { '+': 0, '−': 0, '×': 0, '÷': 0 }
+  },
+  achievements: {
+    first:       false,
+    ten:         false,
+    hundred:     false,
+    sciMaster:   false
+  }
+};
+
+/* ── DOM REFS ── */
+const $  = (id) => document.getElementById(id);
+const exprEl     = $('expression');
+const resultEl   = $('result');
+const previewEl  = $('preview');
+const memEl      = $('memDisplay');
+const angleModeEl    = $('angleMode');
+const sciPanel       = $('sciPanel');
+const sciArrow       = $('sciArrow');
+const historyList    = $('historyList');
+const achievePopup   = $('achievementPopup');
+const achieveName    = $('achievementName');
+const easterOverlay  = $('easterEggOverlay');
+const easterIcon     = $('easterIcon');
+const easterMsg      = $('easterMsg');
+const graphContainer = $('graphContainer');
+const graphCanvas    = $('graphCanvas');
+const graphExprEl    = $('graphExpr');
+const particleCanvas = $('particleCanvas');
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init() {
+  loadFromStorage();
+  renderHistory();
+  renderAchievements();
+  renderStats();
+  updateDisplay();
+  initParticles();
+  bindEvents();
+  console.log('%c Calculator AI Loaded ⚡', 'color: #ff00ff; font-size:16px; font-weight:bold');
+}
+
+/* ============================================================
+   LOCAL STORAGE
+   ============================================================ */
+function loadFromStorage() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('calcAI_data') || '{}');
+    if (saved.history)           state.history      = saved.history;
+    if (saved.stats)             state.stats        = { ...state.stats, ...saved.stats };
+    if (saved.achievements)      state.achievements = { ...state.achievements, ...saved.achievements };
+    if (saved.memory != null)    state.memory       = saved.memory;
+    if (saved.angleMode)         state.angleMode    = saved.angleMode;
+    if (saved.soundEnabled != null) state.soundEnabled = saved.soundEnabled;
+
+    const today = new Date().toDateString();
+    if (state.stats.todayDate !== today) {
+      state.stats.today     = 0;
+      state.stats.todayDate = today;
+    }
+
+    const savedTheme = localStorage.getItem('calcAI_theme');
+    if (savedTheme) applyTheme(savedTheme, false);
+
+    angleModeEl.textContent = state.angleMode;
+    $('soundToggle').textContent = state.soundEnabled ? '🔊' : '🔇';
+  } catch(e) {
+    console.warn('Storage load failed', e);
+  }
+}
+
+function saveToStorage() {
+  try {
+    localStorage.setItem('calcAI_data', JSON.stringify({
+      history:      state.history.slice(0, 100),
+      stats:        state.stats,
+      achievements: state.achievements,
+      memory:       state.memory,
+      angleMode:    state.angleMode,
+      soundEnabled: state.soundEnabled
+    }));
+  } catch(e) { /* silent */ }
+}
+
+/* ============================================================
+   DISPLAY
+   ============================================================ */
+function updateDisplay() {
+  exprEl.textContent   = state.expression || '0';
+  resultEl.textContent = state.result;
+  memEl.textContent    = formatNumber(state.memory);
+}
+
+function setResult(val, animate = false) {
+  state.result = val;
+  resultEl.textContent = val;
+  if (animate) {
+    resultEl.classList.remove('result-pulse');
+    void resultEl.offsetWidth;
+    resultEl.classList.add('result-pulse');
+    setTimeout(() => resultEl.classList.remove('result-pulse'), 400);
+  }
+}
+
+function formatNumber(n) {
+  if (!isFinite(n)) return String(n);
+  if (Math.abs(n) >= 1e12 || (Math.abs(n) < 1e-6 && n !== 0)) {
+    return n.toExponential(4);
+  }
+  return +parseFloat(n.toPrecision(12)) + '';
+}
+
+function updatePreview() {
+  if (!state.expression) { previewEl.textContent = ''; return; }
+  try {
+    const val = evalExpression(state.expression);
+    if (val !== null && isFinite(val)) {
+      const fmt = formatNumber(val);
+      previewEl.textContent = fmt !== state.expression ? '= ' + fmt : '';
+    } else {
+      previewEl.textContent = '';
+    }
+  } catch { previewEl.textContent = ''; }
+}
+
+/* ============================================================
+   EXPRESSION EVALUATION
+   ============================================================ */
+function evalExpression(expr) {
+  let e = expr
+    .replace(/÷/g, '/')
+    .replace(/×/g, '*')
+    .replace(/−/g, '-')
+    .replace(/π/g, Math.PI)
+    .replace(/e(?![0-9])/g, Math.E);
+
+  if (!/^[\d\s\+\-\*\/\.\(\)%eE,π]+$/.test(e.replace(/Math\.\w+\(.*?\)/g, '0'))) {
+    return null;
+  }
+
+  try {
+    const result = Function('"use strict"; return (' + e + ')')();
+    if (typeof result !== 'number') return null;
+    return result;
+  } catch { return null; }
+}
+
+/* ============================================================
+   BUTTON INPUT HANDLER
+   ============================================================ */
+function handleKey(key) {
+  playSound('click');
+  flashKey(key);
+
+  if (state.hasResult) {
+    const isOperator = ['÷','×','+','−','%'].includes(key);
+    if (!isOperator && !['=', 'AC', 'C', 'DEL', 'toggle'].includes(key)) {
+      state.expression = '';
+      state.result     = '0';
+    }
+    state.hasResult = false;
+  }
+
+  switch (key) {
+    case 'AC':
+      state.expression = '';
+      setResult('0');
+      previewEl.textContent = '';
+      break;
+    case 'C':
+      state.expression = '';
+      previewEl.textContent = '';
+      break;
+    case 'DEL':
+      state.expression = state.expression.slice(0, -1);
+      break;
+    case '=':
+      calculate();
+      return;
+    case 'toggle':
+      toggleSign();
+      break;
+    case '%':
+      handlePercent();
+      break;
+    default:
+      state.expression += key;
+  }
+
+  checkEasterEgg(state.expression);
+  updateDisplay();
+  updatePreview();
+}
+
+function toggleSign() {
+  if (!state.expression) return;
+  if (/^-?\d+\.?\d*$/.test(state.expression)) {
+    state.expression = state.expression.startsWith('-')
+      ? state.expression.slice(1)
+      : '-' + state.expression;
+  } else {
+    state.expression = '-(' + state.expression + ')';
+  }
+}
+
+function handlePercent() {
+  const val = evalExpression(state.expression);
+  if (val !== null) state.expression = formatNumber(val / 100);
+}
+
+/* ============================================================
+   CALCULATE (=)
+   ============================================================ */
+function calculate() {
+  if (!state.expression) return;
+
+  const val = evalExpression(state.expression);
+
+  if (val === null || !isFinite(val)) {
+    setResult('Error');
+    state.expression = '';
+    previewEl.textContent = '';
+    state.hasResult = true;
+    updateDisplay();
+    return;
+  }
+
+  const formatted = formatNumber(val);
+  const histEntry = state.expression + ' = ' + formatted;
+
+  addHistory(histEntry, formatted);
+  updateStats(state.expression, false);
+
+  setResult(formatted, true);
+  state.expression = formatted;
+  state.hasResult  = true;
+  previewEl.textContent = '';
+  updateDisplay();
+
+  playSound('success');
+  checkAchievements();
+  checkEasterEgg(state.expression);
+  saveToStorage();
+}
+
+/* ============================================================
+   SCIENTIFIC FUNCTIONS
+   ============================================================ */
+function handleSciFn(fn) {
+  playSound('click');
+
+  const numericVal = evalExpression(state.expression);
+  state.hasResult  = false;
+
+  switch(fn) {
+    case 'sqrt':
+      if (numericVal !== null) {
+        applyMathResult('√(' + formatNumber(numericVal) + ')', Math.sqrt(numericVal));
+      } else {
+        state.expression = 'Math.sqrt(' + (state.expression || '') + ')';
+      }
+      break;
+    case 'cbrt':
+      if (numericVal !== null) {
+        applyMathResult('∛(' + formatNumber(numericVal) + ')', Math.cbrt(numericVal));
+      } else {
+        state.expression = 'Math.cbrt(' + (state.expression || '') + ')';
+      }
+      break;
+    case 'sq':
+      if (numericVal !== null) {
+        applyMathResult(formatNumber(numericVal) + '²', numericVal ** 2);
+      } else if (state.expression) {
+        state.expression = '(' + state.expression + ')*(' + state.expression + ')';
+      }
+      break;
+    case 'pow':
+      state.expression += '^';
+      updateDisplay(); updatePreview(); return;
+    case 'fact':
+      if (numericVal !== null && Number.isInteger(numericVal) && numericVal >= 0 && numericVal <= 170) {
+        applyMathResult(formatNumber(numericVal) + '!', factorial(numericVal));
+      } else {
+        setResult('Error'); return;
+      }
+      break;
+    case 'log':
+      if (numericVal !== null) {
+        applyMathResult('log(' + formatNumber(numericVal) + ')', Math.log10(numericVal));
+      } else {
+        state.expression = 'Math.log10(' + (state.expression || '') + ')';
+      }
+      break;
+    case 'ln':
+      if (numericVal !== null) {
+        applyMathResult('ln(' + formatNumber(numericVal) + ')', Math.log(numericVal));
+      } else {
+        state.expression = 'Math.log(' + (state.expression || '') + ')';
+      }
+      break;
+    case 'sin':
+      if (numericVal !== null) {
+        const sv = state.angleMode === 'DEG' ? Math.sin(numericVal * Math.PI / 180) : Math.sin(numericVal);
+        applyMathResult('sin(' + formatNumber(numericVal) + ')', sv);
+      }
+      break;
+    case 'cos':
+      if (numericVal !== null) {
+        const cv = state.angleMode === 'DEG' ? Math.cos(numericVal * Math.PI / 180) : Math.cos(numericVal);
+        applyMathResult('cos(' + formatNumber(numericVal) + ')', cv);
+      }
+      break;
+    case 'tan':
+      if (numericVal !== null) {
+        const tv = state.angleMode === 'DEG' ? Math.tan(numericVal * Math.PI / 180) : Math.tan(numericVal);
+        applyMathResult('tan(' + formatNumber(numericVal) + ')', tv);
+      }
+      break;
+    case 'pi':
+      state.expression += 'π';
+      break;
+    case 'e':
+      state.expression += 'e';
+      break;
+    case 'abs':
+      if (numericVal !== null) {
+        applyMathResult('|' + formatNumber(numericVal) + '|', Math.abs(numericVal));
+      }
+      break;
+    case 'mod':
+      state.expression += '%';
+      break;
+    case 'rand':
+      applyMathResult('RND', Math.random());
+      break;
+    case 'graph':
+      showGraph();
+      return;
+    default: return;
+  }
+
+  state.stats.scientific++;
+  checkAchievements();
+  updateDisplay();
+  updatePreview();
+  updateStats(fn, true);
+  saveToStorage();
+}
+
+function applyMathResult(expr, result) {
+  const formatted = formatNumber(result);
+  addHistory(expr + ' = ' + formatted, formatted);
+  state.expression = formatted;
+  setResult(formatted, true);
+  state.hasResult  = true;
+  previewEl.textContent = '';
+  updateDisplay();
+  playSound('success');
+}
+
+function factorial(n) {
+  if (n <= 1) return 1;
+  let r = 1;
+  for (let i = 2; i <= n; i++) r *= i;
+  return r;
+}
+
+/* ============================================================
+   MEMORY FUNCTIONS
+   ============================================================ */
+function handleMemory(action) {
+  playSound('click');
+  const current = parseFloat(state.result) || 0;
+  switch(action) {
+    case 'mc':    state.memory = 0; break;
+    case 'mr':
+      state.expression = formatNumber(state.memory);
+      state.hasResult  = false;
+      break;
+    case 'mplus':  state.memory += current; break;
+    case 'mminus': state.memory -= current; break;
+  }
+  memEl.textContent = formatNumber(state.memory);
+  updateDisplay();
+  saveToStorage();
+}
+
+/* ============================================================
+   HISTORY
+   ============================================================ */
+function addHistory(entry, result) {
+  state.history.unshift({ expr: entry, result, time: Date.now() });
+  if (state.history.length > 100) state.history.pop();
+  renderHistory();
+}
+
+function renderHistory() {
+  if (!state.history.length) {
+    historyList.innerHTML = '<div class="history-empty">No calculations yet.<br/>Start calculating!</div>';
+    return;
+  }
+  historyList.innerHTML = state.history.map((h, i) => `
+    <div class="history-item" data-index="${i}">
+      <span class="hist-expr">${escHtml(h.expr)}</span>
+      <button class="hist-del" data-index="${i}" title="Delete">✕</button>
+    </div>
+  `).join('');
+
+  historyList.querySelectorAll('.history-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      if (e.target.classList.contains('hist-del')) return;
+      const h = state.history[+item.dataset.index];
+      const parts = h.expr.split(' = ');
+      if (parts.length > 1) {
+        state.expression = parts[parts.length - 1];
+        state.hasResult  = false;
+        updateDisplay();
+        updatePreview();
+      }
+    });
+  });
+
+  historyList.querySelectorAll('.hist-del').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.history.splice(+btn.dataset.index, 1);
+      renderHistory();
+      saveToStorage();
+    });
+  });
+}
+
+/* ============================================================
+   STATS
+   ============================================================ */
+function updateStats(expr, isSci) {
+  state.stats.total++;
+  const today = new Date().toDateString();
+  if (state.stats.todayDate !== today) {
+    state.stats.today     = 0;
+    state.stats.todayDate = today;
+  }
+  state.stats.today++;
+  ['+', '−', '×', '÷'].forEach(op => {
+    const count = (expr.match(new RegExp('\\' + op, 'g')) || []).length;
+    state.stats.opCounts[op] = (state.stats.opCounts[op] || 0) + count;
+  });
+  if (isSci) state.stats.scientific++;
+  renderStats();
+}
+
+function renderStats() {
+  $('statTotal').textContent = state.stats.total;
+  $('statToday').textContent = state.stats.today;
+  $('statSci').textContent   = state.stats.scientific;
+  const ops   = state.stats.opCounts;
+  const topOp = Object.entries(ops).sort((a, b) => b[1] - a[1])[0];
+  $('statOp').textContent = topOp ? topOp[0] : '—';
+}
+
+/* ============================================================
+   ACHIEVEMENTS
+   ============================================================ */
+const ACHIEVEMENTS = [
+  { key: 'first',     icon: '🌟', label: 'First Calculation'   },
+  { key: 'ten',       icon: '🔟', label: '10 Calculations'      },
+  { key: 'hundred',   icon: '💯', label: '100 Calculations'     },
+  { key: 'sciMaster', icon: '🔬', label: 'Scientific Master'    }
+];
+
+function checkAchievements() {
+  const { total, scientific } = state.stats;
+  const prev = { ...state.achievements };
+
+  if (total >= 1)       state.achievements.first     = true;
+  if (total >= 10)      state.achievements.ten       = true;
+  if (total >= 100)     state.achievements.hundred   = true;
+  if (scientific >= 10) state.achievements.sciMaster = true;
+
+  ACHIEVEMENTS.forEach(a => {
+    if (state.achievements[a.key] && !prev[a.key]) showAchievementPopup(a);
+  });
+
+  renderAchievements();
+}
+
+function showAchievementPopup(ach) {
+  achieveName.textContent = ach.icon + '  ' + ach.label;
+  achievePopup.classList.remove('hidden', 'fade-out');
+  setTimeout(() => {
+    achievePopup.classList.add('fade-out');
+    setTimeout(() => achievePopup.classList.add('hidden'), 360);
+  }, 3200);
+}
+
+function renderAchievements() {
+  $('achievementList').innerHTML = ACHIEVEMENTS.map(a => `
+    <div class="achievement-item ${state.achievements[a.key] ? 'unlocked' : 'locked'}">
+      <span class="ach-icon">${a.icon}</span>
+      <span class="ach-label">${a.label}</span>
+    </div>
+  `).join('');
+}
+
+/* ============================================================
+   EASTER EGGS
+   ============================================================ */
+const EASTER_EGGS = {
+  '1337':  { icon: '👾', msg: 'Hacker Mode Activated' },
+  '007':   { icon: '🔫', msg: 'Agent Mode — Licensed to Calculate' },
+  '42':    { icon: '🌌', msg: 'The Answer to Everything' },
+  '3.14':  { icon: '🥧', msg: 'Pi Day! 🎉' },
+  '9000':  { icon: '💥', msg: "It's Over 9000!!" },
+  '80085': { icon: '😂', msg: 'Really? Classic.' },
+  '404':   { icon: '🤖', msg: 'Error 404: Answer Not Found' }
+};
+
+function checkEasterEgg(expr) {
+  const clean = expr.replace(/[^0-9.]/g, '');
+  const egg = EASTER_EGGS[clean];
+  if (egg) triggerEasterEgg(egg);
+}
+
+function triggerEasterEgg(egg) {
+  easterIcon.textContent = egg.icon;
+  easterMsg.textContent  = egg.msg;
+  easterOverlay.classList.remove('hidden');
+  setTimeout(() => easterOverlay.classList.add('hidden'), 2800);
+}
+
+/* ============================================================
+   THEME SWITCHER
+   ============================================================ */
+function applyTheme(theme, save = true) {
+  document.body.className = '';
+  document.body.classList.add(theme);
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.theme === theme);
+  });
+  if (save) localStorage.setItem('calcAI_theme', theme);
+}
+
+/* ============================================================
+   ANGLE MODE TOGGLE
+   ============================================================ */
+function toggleAngleMode() {
+  state.angleMode = state.angleMode === 'RAD' ? 'DEG' : 'RAD';
+  angleModeEl.textContent = state.angleMode;
+  saveToStorage();
+}
+
+/* ============================================================
+   SOUND (Web Audio API)
+   ============================================================ */
+let audioCtx = null;
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function playSound(type) {
+  if (!state.soundEnabled) return;
+  try {
+    const ctx  = getAudioCtx();
+    const osc  = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    if (type === 'click') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(660, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.04);
+      gain.gain.setValueAtTime(0.04, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.04);
+      osc.start(); osc.stop(ctx.currentTime + 0.05);
+    } else if (type === 'success') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.setValueAtTime(1100, ctx.currentTime + 0.05);
+      osc.frequency.setValueAtTime(1320, ctx.currentTime + 0.1);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+      osc.start(); osc.stop(ctx.currentTime + 0.22);
+    }
+  } catch(e) { /* silent fail */ }
+}
+
+/* ============================================================
+   KEY FLASH ANIMATION
+   ============================================================ */
+function flashKey(key) {
+  const btn = document.querySelector('[data-key="' + CSS.escape(key) + '"]');
+  if (!btn) return;
+  btn.classList.remove('key-pressed');
+  void btn.offsetWidth;
+  btn.classList.add('key-pressed');
+  setTimeout(() => btn.classList.remove('key-pressed'), 260);
+}
+
+/* ============================================================
+   MINI GRAPH
+   ============================================================ */
+function showGraph() {
+  const exprForGraph = state.expression || 'x*x';
+  graphExprEl.textContent = 'y = ' + exprForGraph;
+  graphContainer.classList.remove('hidden');
+  drawGraph(exprForGraph);
+}
+
+function drawGraph(exprStr) {
+  const ctx   = graphCanvas.getContext('2d');
+  const w     = graphCanvas.width  = graphCanvas.offsetWidth || 340;
+  const h     = graphCanvas.height = 200;
+  const cx    = w / 2, cy = h / 2;
+  const scale = 30;
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = 'rgba(0,0,0,0.4)';
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, h); ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+  for (let x = cx % scale; x < w; x += scale) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+  }
+  for (let y = cy % scale; y < h; y += scale) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
+
+  let fnStr = exprStr
+    .replace(/÷/g, '/').replace(/×/g, '*').replace(/−/g, '-')
+    .replace(/π/g, Math.PI).replace(/\^/g, '**');
+
+  let fn;
+  try {
+    fn = new Function('x', '"use strict"; return (' + fnStr + ')');
+    fn(0);
+  } catch {
+    fn = (x) => x * x;
+    graphExprEl.textContent = 'y = x² (fallback)';
+  }
+
+  const accent = getComputedStyle(document.body).getPropertyValue('--accent-primary').trim() || '#ff00ff';
+  ctx.strokeStyle = accent;
+  ctx.lineWidth   = 2.5;
+  ctx.shadowColor = accent;
+  ctx.shadowBlur  = 8;
+  ctx.beginPath();
+
+  let started = false;
+  const steps = w * 2;
+  for (let i = 0; i <= steps; i++) {
+    const px   = (i / steps) * w;
+    const xVal = (px - cx) / scale;
+    let yVal;
+    try { yVal = fn(xVal); } catch { continue; }
+    if (!isFinite(yVal)) { started = false; continue; }
+    const py = cy - yVal * scale;
+    if (!started) { ctx.moveTo(px, py); started = true; }
+    else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+}
+
+/* ============================================================
+   PARTICLE SYSTEM
+   ============================================================ */
+function initParticles() {
+  const canvas = particleCanvas;
+  const ctx    = canvas.getContext('2d');
+  let particles = [];
+
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function spawnParticle() {
+    const color = getComputedStyle(document.body).getPropertyValue('--particle-color').trim() || '#ff00ff';
+    particles.push({
+      x:     Math.random() * canvas.width,
+      y:     Math.random() * canvas.height,
+      r:     Math.random() * 1.5 + 0.5,
+      vx:    (Math.random() - 0.5) * 0.3,
+      vy:    (Math.random() - 0.5) * 0.3,
+      alpha: Math.random() * 0.5 + 0.1,
+      color
+    });
+  }
+
+  for (let i = 0; i < 80; i++) spawnParticle();
+
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = canvas.width;
+      if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.y > canvas.height) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle   = p.color;
+      ctx.globalAlpha = p.alpha;
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx   = particles[i].x - particles[j].x;
+        const dy   = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 90) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = particles[i].color;
+          ctx.globalAlpha = (1 - dist / 90) * 0.12;
+          ctx.lineWidth   = 0.5;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  tick();
+
+  window.updateParticleColors = function() {
+    const color = getComputedStyle(document.body).getPropertyValue('--particle-color').trim() || '#ff00ff';
+    particles.forEach(p => p.color = color);
+  };
+}
+
+/* ============================================================
+   EVENT BINDING
+   ============================================================ */
+function bindEvents() {
+
+  /* Main keypad */
+  document.querySelectorAll('.key').forEach(btn => {
+    btn.addEventListener('click', () => handleKey(btn.dataset.key));
+    btn.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      this.style.setProperty('--rx', ((e.clientX - rect.left) / rect.width * 100) + '%');
+      this.style.setProperty('--ry', ((e.clientY - rect.top)  / rect.height * 100) + '%');
+      this.classList.remove('ripple');
+      void this.offsetWidth;
+      this.classList.add('ripple');
+      setTimeout(() => this.classList.remove('ripple'), 420);
+    });
+  });
+
+  /* Scientific buttons */
+  document.querySelectorAll('.sci-btn').forEach(btn => {
+    btn.addEventListener('click', () => handleSciFn(btn.dataset.fn));
+  });
+
+  /* Memory buttons */
+  document.querySelectorAll('.mem-btn').forEach(btn => {
+    btn.addEventListener('click', () => handleMemory(btn.dataset.action));
+  });
+
+  /* Scientific panel toggle */
+  $('sciToggle').addEventListener('click', () => {
+    state.sciOpen = !state.sciOpen;
+    sciPanel.classList.toggle('open', state.sciOpen);
+    sciArrow.classList.toggle('open', state.sciOpen);
+  });
+
+  /* Theme buttons */
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyTheme(btn.dataset.theme);
+      setTimeout(window.updateParticleColors, 100);
+    });
+  });
+
+  /* Angle mode */
+  $('angleModeBtn').addEventListener('click', toggleAngleMode);
+
+  /* Sound toggle */
+  $('soundToggle').addEventListener('click', () => {
+    state.soundEnabled = !state.soundEnabled;
+    $('soundToggle').textContent = state.soundEnabled ? '🔊' : '🔇';
+    saveToStorage();
+  });
+
+  /* Clear history */
+  $('clearHistory').addEventListener('click', () => {
+    state.history = [];
+    renderHistory();
+    saveToStorage();
+  });
+
+  /* Close graph */
+  $('closeGraph').addEventListener('click', () => {
+    graphContainer.classList.add('hidden');
+  });
+
+  /* Easter egg dismiss */
+  easterOverlay.addEventListener('click', () => {
+    easterOverlay.classList.add('hidden');
+  });
+
+  /* Keyboard support */
+  document.addEventListener('keydown', (e) => {
+    const calcKeys = ['Enter', 'Backspace', 'Delete', 'Escape', '%'];
+    if (calcKeys.includes(e.key) || /^[\d\+\-\*\/\.\(\)]$/.test(e.key)) {
+      e.preventDefault();
+    }
+
+    const map = {
+      '0':'0','1':'1','2':'2','3':'3','4':'4',
+      '5':'5','6':'6','7':'7','8':'8','9':'9',
+      '.': '.', '+': '+', '-': '−', '*': '×', '/': '÷',
+      'Enter': '=', '=': '=',
+      'Backspace': 'DEL',
+      'Delete': 'AC',
+      'Escape': 'AC',
+      '%': '%'
+    };
+
+    const sciMap = {
+      's': 'sin', 'c': 'cos', 't': 'tan',
+      'l': 'log', 'n': 'ln',  'r': 'sqrt',
+      'p': 'pi',  'f': 'fact'
+    };
+
+    if (e.ctrlKey || e.metaKey) return;
+
+    if (map[e.key]) {
+      handleKey(map[e.key]);
+    } else if (e.shiftKey && sciMap[e.key.toLowerCase()]) {
+      handleSciFn(sciMap[e.key.toLowerCase()]);
+    }
+  });
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+function escHtml(str) {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
